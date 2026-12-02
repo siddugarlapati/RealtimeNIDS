@@ -1,0 +1,49 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: ai_ids_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ai_ids
+      POSTGRES_USER: ids_admin
+      POSTGRES_PASSWORD: ids_secure_password_2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ids_admin -d ai_ids"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: ai_ids_core
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - PORT=8000
+      - HOST=0.0.0.0
+      - DATABASE_URL=postgresql+psycopg://ids_admin:ids_secure_password_2026@db:5432/ai_ids
+      - TELEMETRY_MODE=sample
+      - DEFAULT_MODEL=isolation_forest
+      - SECRET_KEY=ids_secret_key_minimum_32_characters_long_super_secure
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=admin_secure_pass_ids_2026
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  pgdata:

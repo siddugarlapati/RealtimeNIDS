@@ -1,53 +1,100 @@
-# Byte-compiled / optimized / DLL files
+# ─────────────────────────────────────────
+# Python
+# ─────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyo
 
-# Virtual environment
-venv/
-.env/
-.envrc
+# Virtual environments
 .venv/
+venv/
+env/
+ENV/
+.envrc
 Pipfile.lock
 poetry.lock
 
-# Environment variable files
-*.env
+# Distribution / packaging
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# ─────────────────────────────────────────
+# Environment & Secrets — NEVER COMMIT
+# ─────────────────────────────────────────
 .env
+*.env
+!.env.example
 
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints/
+# ─────────────────────────────────────────
+# Database
+# ─────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+ai_ids.db
 
-# Logs and temp files
+# ─────────────────────────────────────────
+# Trained Models (large binary files)
+# ─────────────────────────────────────────
+*.joblib
+# Note: autoencoder.pt is intentionally tracked (pre-trained checkpoint)
+# Add "*.pt" here if you do not want to track model weights
+
+# ─────────────────────────────────────────
+# Datasets & Logs
+# ─────────────────────────────────────────
+*.csv
+*.pcap
+*.pcapng
 *.log
 *.tmp
 *.swp
 *.bak
 
-# Datasets
-*.csv
+# ─────────────────────────────────────────
+# Frontend — Build Artifacts & Dependencies
+# ─────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.cache/
+*.tsbuildinfo
 
-# Models
-*.joblib
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# VSCode and IDE settings
-.vscode/
-.idea
-
-# Output folders (optional if you store outputs)
-outputs/
-reports/
-
-# Test cache
+# ─────────────────────────────────────────
+# Testing & Coverage
+# ─────────────────────────────────────────
 .pytest_cache/
 .cache/
 coverage/
+htmlcov/
+.coverage
+*.xml
 
-# Build artifacts
-build/
-dist/
-*.egg-info/
+# ─────────────────────────────────────────
+# Jupyter Notebooks
+# ─────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ─────────────────────────────────────────
+# OS & Editor Files
+# ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.suo
+*.user
+
+# ─────────────────────────────────────────
+# Miscellaneous
+# ─────────────────────────────────────────
+outputs/
+reports/
+*.pem
+*.key
+*.crt
